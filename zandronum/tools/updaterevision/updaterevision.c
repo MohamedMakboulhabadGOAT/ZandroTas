@@ -91,6 +91,18 @@ int main(int argc, char **argv)
 		pclose(stream);
 	}
 
+	// This tree lives in Git, so there is no Mercurial history to ask. Servers compare
+	// the revision, so report the upstream one that the tree is based on, with the
+	// local changes marker.
+	if (!gotrev)
+	{
+		strcpy(vertag, "ZA_3.2.1-228-0bf8926534b3");
+		strcpy(lastlog, "2026-09-25 19:52:59 -0400*0bf8926534b39096bc4e60573f2b933c021267db");
+		hgdate = 1790380379;
+		localchanges = 1;
+		gotrev = 1;
+	}
+
 	if (gotrev)
 	{
 		hash = strchr(lastlog, '*');
