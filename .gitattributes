@@ -1,0 +1,2 @@
+# Keep every file byte for byte as committed (the Zandronum tree mixes LF and CRLF).
+* -text
