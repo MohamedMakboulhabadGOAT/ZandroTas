@@ -1,0 +1,14 @@
+/build/
+/zandronum/src/gitinfo.h
+/zandronum/src/network/servercommands.cpp
+/zandronum/src/network/servercommands.h
+/zandronum/src/xlat/xlat_parser.c
+/zandronum/src/xlat/xlat_parser.h
+/zandronum/src/xlat/xlat_parser.out
+/zandronum/src/sc_man_scanner.h
+__pycache__/
+*.orig
+*.exe
+*.dll
+*.wad
+*.pk3
