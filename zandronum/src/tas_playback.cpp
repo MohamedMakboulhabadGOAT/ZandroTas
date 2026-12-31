@@ -63,7 +63,8 @@ static const int FREEZE_MARGIN = 2;
 static const int DEFAULT_FREEZE = 22;
 
 // How many position updates a freeze with wind can last.
-static const int DRIFT_UPDATES = 70;
+// HSM16 pushes the player back to the start before the freeze ends, so be generous.
+static const int DRIFT_UPDATES = 400;
 
 // How far the map time has to go back to count as a map reset.
 static const int RESET_TICS = 10;
@@ -72,7 +73,7 @@ static const int RESET_TICS = 10;
 static const int RESEND_TICS = 70;
 
 // How many server updates the player may take to show up at the table's start position.
-static const int START_UPDATES = 70;
+static const int START_UPDATES = 400;
 
 // A small deviation often doesn't matter, so carry on. Farther off than this, the run is over.
 static const fixed_t GIVE_UP_DISTANCE = 96 * FRACUNIT;
@@ -319,7 +320,7 @@ static bool tas_LoadTable( const char *fileName )
 		if ( fields >= 16 )
 			g_AnyLane = false;
 
-		TASLine entry = { forward, side, ( jump ? BT_JUMP : 0 ) | (( use & 1 ) ? BT_USE : 0 ) | (( use & 2 ) ? BT_ATTACK : 0 ), viewAngle, static_cast<fixed_t>( x * FRACUNIT ), static_cast<fixed_t>( y * FRACUNIT ) };
+		TASLine entry = { forward, side, ( jump ? BT_JUMP : 0 ) | (( use & 1 ) ? BT_USE : 0 ) | (( use & 2 ) ? BT_ATTACK : 0 ) | (( use & 4 ) ? BT_CROUCH : 0 ), viewAngle, static_cast<fixed_t>( x * FRACUNIT ), static_cast<fixed_t>( y * FRACUNIT ) };
 		g_Lines.Push( entry );
 		current.numLines++;
 	}

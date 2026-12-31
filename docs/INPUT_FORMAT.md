@@ -9,8 +9,10 @@ A tic is 1/35 s.
 `view_angle` and `use` may be missing. Without `view_angle`, the client looks at 45 degrees (the DRAG run).
 
 - Read by the client: run_tic, forward, side (-50..50), jump (0/1), x, y (position BEFORE the line's inputs, 3 decimals),
-  view_angle (absolute degrees, rounded to 1/65536 turn), use (bit mask: 0 none, 1 USE, 2 fire, 3 both). The rest is information for people.
+  view_angle (absolute degrees, rounded to 1/65536 turn), use (bit mask: 1 USE, 2 fire, 4 crouch; add them to combine, 0 for none). The rest is information for people.
 - USE fires on the press only (engine: usedown). Release it for a line before pressing again.
+- Crouch (needs build 7) is held as long as the bit is set. Going down takes 6 tics and standing up 6 more, also in the air. If a line has both
+  jump and crouch, the game jumps. Build 6 and older ignore the crouch bit, so a table that uses it goes off course there.
 - |side| > 40 (SR50) locks the angle on client and server: keep view_angle constant over those lines. The line that sets a new angle
   must itself have |side| <= 40.
 
