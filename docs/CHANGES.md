@@ -1,6 +1,11 @@
 # Changes from Zandronum 0bf8926534b3
 
-This is build 6 of the TAS client.
+This is build 7 of the TAS client.
+
+## New in build 7
+- The `use` column of a table accepts 4 for crouch. Tables without it play as before.
+- The client waits up to 400 position updates instead of 70 for the player to reach the start position of a stage. Maps
+  where wind moves the player during the freeze can need that.
 
 ## Playback
 - `src/tas_playback.*` (new): loads a table (`tas_table`), plays it (`tas_run`, `tas_stop`), finds the offset to the
