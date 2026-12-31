@@ -1399,7 +1399,10 @@ static void serverconsole_BanList_SaveCurrentList( HWND dlg )
 		g_BanLists[g_CurrentBanList].clear( );
 
 		for ( int i = 0; i < count; i++ )
-			g_BanLists[g_CurrentBanList].push_back( serverconsole_BanList_GetEntry( dlg, i ));
+		{
+			IPADDRESSBAN_s entry = serverconsole_BanList_GetEntry( dlg, i );
+			g_BanLists[g_CurrentBanList].push_back( entry );
+		}
 	}
 }
 

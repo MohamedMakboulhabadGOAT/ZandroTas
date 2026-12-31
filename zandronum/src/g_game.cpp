@@ -64,6 +64,7 @@
 #include "r_main.h"
 #include "r_sky.h"
 #include "g_game.h"
+#include "tas_playback.h"
 #include "g_level.h"
 #include "sbar.h"
 #include "m_swap.h"
@@ -951,6 +952,8 @@ void G_BuildTiccmd (ticcmd_t *cmd)
 
 	if (cmd->ucmd.sidemove > ( sidemove[1] << 8 ) || cmd->ucmd.sidemove < - ( sidemove[1] << 8 ) ) //[Hyp] Lock client's turning to zero when speed is above sr40
 		cmd->ucmd.yaw = 0;
+
+	TAS_BuildTiccmd( cmd, maketic );
 
 	// [BB] The client calculates a checksum of the ticcmd just built. This
 	// should allow us to detect if the ticcmd is manipulated later.

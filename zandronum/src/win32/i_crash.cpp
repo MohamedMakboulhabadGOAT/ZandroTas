@@ -78,7 +78,7 @@
 CVAR(Int, crashlogs, 1, CVAR_ARCHIVE | CVAR_GLOBALCONFIG)
 CVAR(String, crashlog_dir, "", CVAR_ARCHIVE|CVAR_GLOBALCONFIG);
 
-#if defined(_WIN64) && defined(__GNUC__)
+#if defined(_WIN64) && defined(__GNUC__) && !defined(__MINGW64_VERSION_MAJOR)
 struct KNONVOLATILE_CONTEXT_POINTERS {
     union {
         PDWORD64 IntegerContext[16];

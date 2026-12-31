@@ -225,6 +225,17 @@ EMidiDevice MIDIStreamer::SelectMIDIDevice(EMidiDevice device)
 			- as fallback when both OPL and Timidity failed and snd_mididevice is >= 0
 	*/
 
+#ifdef NO_FMOD
+	// There is no FMOD to play MIDIs. Use the Windows synthesizer, or the
+	// built-in OPL emulation if Windows has no MIDI output at all.
+	if (device == MDEV_FMOD || (device == MDEV_DEFAULT && snd_mididevice == -1))
+	{
+#ifdef _WIN32
+		if (midiOutGetNumDevs() > 0) return MDEV_MMAPI;
+#endif
+		return MDEV_OPL;
+	}
+#endif
 	// Choose the type of MIDI device we want.
 	if (device != MDEV_DEFAULT)
 	{
@@ -260,7 +271,7 @@ MIDIDevice *MIDIStreamer::CreateMIDIDevice(EMidiDevice devtype) const
 	{
 	case MDEV_MMAPI:
 #ifdef _WIN32
-		return new WinMIDIDevice(mididevice);
+		return new WinMIDIDevice(snd_mididevice < 0 ? 0 : mididevice);
 #endif
 		assert(0);
 		// Intentional fall-through for non-Windows systems.

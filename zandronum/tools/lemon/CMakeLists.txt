@@ -5,6 +5,7 @@ if( NOT CMAKE_CROSSCOMPILING )
 	set( CROSS_EXPORTS ${CROSS_EXPORTS} lemon PARENT_SCOPE )
 endif( NOT CMAKE_CROSSCOMPILING )
 
+if( NOT CMAKE_CROSSCOMPILING )
 # Lemon wants lempar.c in its directory
 if( NOT NO_GENERATOR_EXPRESSIONS )
 add_custom_command( TARGET lemon
@@ -16,3 +17,4 @@ add_custom_command( TARGET lemon
 	POST_BUILD
 	COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/lempar.c ${CMAKE_CURRENT_BINARY_DIR} )
 endif( NOT NO_GENERATOR_EXPRESSIONS )
+endif()

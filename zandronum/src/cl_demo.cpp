@@ -165,6 +165,22 @@ CUSTOM_CVAR( Bool, demo_pure, true, CVAR_ARCHIVE | CVAR_GLOBALCONFIG )
 }
 
 //*****************************************************************************
+//
+// TAS playback doesn't change the demo format, so demos carry the version of
+// the unmodified source. The builds of that version refuse to play them if the
+// version ends in the "M" for local changes.
+//
+static FString clientdemo_GetVersionString( void )
+{
+	FString version = GetVersionStringRev( );
+
+	if (( version.IsNotEmpty( )) && ( version[version.Len( ) - 1] == 'M' ))
+		version.Truncate( version.Len( ) - 1 );
+
+	return version;
+}
+
+//*****************************************************************************
 //	FUNCTIONS
 
 void CLIENTDEMO_BeginRecording( const char *pszDemoName )
@@ -196,7 +212,7 @@ void CLIENTDEMO_BeginRecording( const char *pszDemoName )
 	// Write version information helpful for this demo.
 	g_ByteStream.WriteByte( CLD_DEMOVERSION );
 	g_ByteStream.WriteShort( DEMOGAMEVERSION );
-	g_ByteStream.WriteString( GetVersionStringRev() );
+	g_ByteStream.WriteString( clientdemo_GetVersionString( ).GetChars( ) );
 	g_ByteStream.WriteByte( BUILD_ID );
 	g_ByteStream.WriteLong( rngseed );
 
@@ -298,7 +314,7 @@ bool CLIENTDEMO_ProcessDemoHeader( void )
 			// [AK] If the version string stored in the demo doesn't match the
 			// current version we're using, don't play the demo.
 			szVersionString = g_ByteStream.ReadString();
-			if ( stricmp( szVersionString, GetVersionStringRev() ) != 0 )
+			if (( stricmp( szVersionString, clientdemo_GetVersionString( ).GetChars( )) != 0 ) && ( stricmp( szVersionString, GetVersionStringRev() ) != 0 ))
 				I_Error( "Demo requires version %s. You are currently using version %s.\n", szVersionString, GetVersionStringRev() );
 
 			Printf( "Version %s demo\n", szVersionString );

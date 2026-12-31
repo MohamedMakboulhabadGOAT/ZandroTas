@@ -84,6 +84,7 @@
 #include "m_argv.h"
 #include "m_cheat.h"
 #include "cl_main.h"
+#include "tas_playback.h"
 #include "p_effect.h"
 #include "p_lnspec.h"
 #include "possession.h"
@@ -4702,6 +4703,8 @@ void ServerCommands::MoveLocalPlayer::Execute()
 	// No player object to update.
 	if ( pPlayer->mo == NULL )
 		return;
+
+	TAS_ServerUpdate( clientTicOnServerEnd, latestServerGametic, x, y );
 
 	// [AK] If the command buffers are currently being used, save this command
 	// into the local player's buffer to be executed later.

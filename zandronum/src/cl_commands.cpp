@@ -48,6 +48,7 @@
 //
 //-----------------------------------------------------------------------------
 
+#include "tas_playback.h"
 #include "cl_commands.h"
 #include "cl_demo.h"
 #include "cl_main.h"
@@ -320,7 +321,7 @@ static CLIENT_MOVE_COMMAND_s clientcommand_CreateMoveCommand( void )
 
 	// [BB] If we think that we can't move, don't even try to tell the server that we
 	// want to move.
-	if ( players[consoleplayer].mo->reactiontime )
+	if (( players[consoleplayer].mo->reactiontime ) && ( TAS_IsActive( ) == false ))
 	{
 		moveCMD.cmd.ucmd.forwardmove = 0;
 		moveCMD.cmd.ucmd.sidemove = 0;
@@ -395,8 +396,9 @@ static void clientcommand_WriteMoveCommandToBuffer( CLIENT_MOVE_COMMAND_s moveCM
 	if ( ulBits & CLIENT_UPDATE_UPMOVE )
 		CLIENT_GetLocalBuffer( )->ByteStream.WriteShort( pCmd->ucmd.upmove );
 
-	CLIENT_GetLocalBuffer( )->ByteStream.WriteLong( players[consoleplayer].mo->angle );
-	CLIENT_GetLocalBuffer( )->ByteStream.WriteLong( players[consoleplayer].mo->pitch );
+	// Backup commands must carry the view of their own tic, not the current one.
+	CLIENT_GetLocalBuffer( )->ByteStream.WriteLong( moveCMD.angle );
+	CLIENT_GetLocalBuffer( )->ByteStream.WriteLong( moveCMD.pitch );
 	// [BB] Send the checksum of our ticcmd we calculated when we originally generated the ticcmd from the user input.
 	CLIENT_GetLocalBuffer( )->ByteStream.WriteLong( moveCMD.sdwChecksum );
 

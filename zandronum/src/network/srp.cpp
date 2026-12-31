@@ -29,7 +29,7 @@
 #ifdef WIN32
 // [BB] windows.h needs to be included before Wincrypt.h can be included.
 # include <windows.h>
-# include <Wincrypt.h>
+# include <wincrypt.h>
 #else
 # include <sys/time.h>
 #endif

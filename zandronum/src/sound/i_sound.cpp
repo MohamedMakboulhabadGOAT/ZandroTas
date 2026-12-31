@@ -61,7 +61,11 @@ extern HINSTANCE g_hInst;
 #include <math.h>
 
 #ifndef NO_SOUND
+#ifdef NO_FMOD
+#include "oalsound.h"
+#else
 #include "fmodsound.h"
+#endif
 #endif
 
 #include "m_swap.h"
@@ -263,7 +267,11 @@ void I_InitSound ()
 		return;
 	}
 
+#ifdef NO_FMOD
+	GSnd = new OpenALSoundRenderer;
+#else
 	GSnd = new FMODSoundRenderer;
+#endif
 
 	if (!GSnd->IsValid ())
 	{
@@ -336,9 +344,26 @@ FString SoundRenderer::GatherStats ()
 	return "No stats for this sound renderer.";
 }
 
-short *SoundRenderer::DecodeSample(int outlen, const void *coded, int sizebytes, ECodecType type)
+short *SoundRenderer::DecodeSample(int outlen, const void *coded, int sizebytes, ECodecType ctype)
 {
+#if defined(NO_SOUND) || !defined(NO_FMOD)
 	return NULL;
+#else
+	// Used for Ogg samples in XM modules.
+	short *samples = (short *)calloc(1, outlen);
+	SoundDecoder *decoder = SoundDecoder::Create((const BYTE *)coded, sizebytes);
+	if (decoder != NULL)
+	{
+		ChannelConfig chans;
+		SampleType type;
+		int srate;
+		decoder->getInfo(&srate, &chans, &type);
+		if (chans == ChannelConfig_Mono && type == SampleType_Int16)
+			decoder->read((char *)samples, outlen);
+		delete decoder;
+	}
+	return samples;
+#endif
 }
 
 void SoundRenderer::DrawWaveDebug(int mode)

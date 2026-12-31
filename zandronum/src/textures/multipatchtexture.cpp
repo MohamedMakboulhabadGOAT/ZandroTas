@@ -1034,6 +1034,11 @@ void FMultiPatchTexture::ParsePatch(FScanner &sc, TexPart & part, bool silent, i
 	{
 		if (!silent) Printf("Unknown patch '%s' in texture '%s'\n", sc.String, Name);
 	}
+	else
+	{
+		// A HIRESTEX remap must not free a texture that is still used as a patch here.
+		part.Texture->bKeepAround = true;
+	}
 	sc.MustGetStringName(",");
 	sc.MustGetNumber();
 	part.OriginX = sc.Number;

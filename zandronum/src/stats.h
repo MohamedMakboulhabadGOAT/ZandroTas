@@ -203,9 +203,8 @@ inline unsigned long long rdtsc()
 	if (CPU.bRDTSC)
 #endif
 	{
-		register unsigned long long tsc;
-		asm volatile ("\trdtsc\n" : "=A" (tsc));
-		return tsc;
+		// "=A" only means edx:eax on 32-bit x86, so let the compiler do this.
+		return __builtin_ia32_rdtsc();
 	}
 	return 0;
 }

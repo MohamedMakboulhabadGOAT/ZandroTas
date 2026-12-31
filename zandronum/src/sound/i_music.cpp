@@ -480,18 +480,22 @@ MusInfo *I_RegisterSong (const char *filename, BYTE *musiccache, int offset, int
 	{
 		EMidiDevice devtype = (EMidiDevice)device;
 
+#if !defined(NO_FMOD)
 retry_as_fmod:
+#endif
 		info = CreateMIDIStreamer(file, musiccache, len, devtype, miditype);
 		if (info != NULL && !info->IsValid())
 		{
 			delete info;
 			info = NULL;
 		}
+#if !defined(NO_FMOD)
 		if (info == NULL && devtype != MDEV_FMOD && snd_mididevice < 0)
 		{
 			devtype = MDEV_FMOD;
 			goto retry_as_fmod;
 		}
+#endif
 #ifdef _WIN32
 		if (info == NULL && devtype != MDEV_MMAPI && snd_mididevice >= 0)
 		{
@@ -706,6 +710,8 @@ BYTE *ungzip(BYTE *data, int *complen)
 
 void I_UpdateMusic()
 {
+	// OpenAL streams are refilled from here.
+	if (GSnd != NULL) GSnd->UpdateMusic();
 	if (currSong != NULL)
 	{
 		currSong->Update();

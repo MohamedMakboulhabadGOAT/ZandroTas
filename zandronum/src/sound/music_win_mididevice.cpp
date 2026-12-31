@@ -458,7 +458,13 @@ static bool IgnoreMIDIVolume(UINT id)
 		}
 	}
 #endif
+#ifdef __GNUC__
+	// The check above can't be compiled here. Never touch the device volume: on Vista and up it
+	// is the volume of the whole program. Song volume is set with channel messages (FakeVolume).
+	return true;
+#else
 	return false;
+#endif
 }
 
 #endif

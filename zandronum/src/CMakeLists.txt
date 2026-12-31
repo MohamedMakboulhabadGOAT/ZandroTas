@@ -169,8 +169,8 @@ if( WIN32 )
 		comdlg32
 		ws2_32
 		setupapi
-		oleaut32 
-		DelayImp )
+		oleaut32
+		uuid )
 else( WIN32 )
 	if( APPLE )
 		set( FMOD_SEARCH_PATHS "/Developer/FMOD Programmers API Mac/api" )
@@ -1145,6 +1145,7 @@ add_executable( zdoom WIN32
 	gamemode.cpp #ST
 	gi.cpp
 	gitinfo.cpp
+	tas_playback.cpp
 	#hu_scores.cpp
 	i_net.cpp
 	info.cpp
@@ -1374,6 +1375,8 @@ add_executable( zdoom WIN32
 	resourcefiles/resourcefile.cpp
 	sfmt/SFMT.cpp
 	sound/fmodsound.cpp
+	sound/oalsound.cpp
+	sound/snd_decoder.cpp
 	sound/i_music.cpp
 	sound/i_sound.cpp
 	sound/music_cd.cpp
