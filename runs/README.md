@@ -19,6 +19,30 @@ best runs found, not proven minimums, and most of them were not tried on a publi
 | `adv09.csv` | ADV09 | 0:58.77 | |
 | `bass.csv` | BASS | 9.20 | |
 | `drag.csv` | DRAG | 16.68 | |
+| `hsm01.csv` | HSM01 | 13.43 | needs the high jump item from `jmce_assets` v1j |
+| `hsm02.csv` | HSM02 | 14.09 | |
+| `hsm03.csv` | HSM03 | 9.80 | |
+| `hsm04.csv` | HSM04 | 12.06 | needs the high jump item from `jmce_assets` v1j |
+| `hsm05.csv` | HSM05 | 4.60 | |
+| `hsm06.csv` | HSM06 | 10.14 | |
+| `hsm07.csv` | HSM07 | 5.86 | |
+| `hsm08.csv` | HSM08 | 12.34 | |
+| `hsm09.csv` | HSM09 | 6.97 | crouches, needs build 7 |
+| `hsm10.csv` | HSM10 | 7.40 | |
+| `hsm11.csv` | HSM11 | 7.51 | |
+| `hsm12.csv` | HSM12 | 4.89 | |
+| `hsm13.csv` | HSM13 | 4.40 | |
+| `hsm14.csv` | HSM14 | 4.80 | |
+| `hsm15.csv` | HSM15 | 6.37 | |
+| `hsm16.csv` | HSM16 | 7.03 to 7.14 | depends on the ping; wind at the start, needs build 7 |
+| `hsm17.csv` | HSM17 | 10.46 | |
+| `hsm18.csv` | HSM18 | 4.26 | |
+| `hsm19.csv` | HSM19 | 4.14 | crouches, needs build 7 |
+| `hsm20.csv` | HSM20 | 10.91 | |
+| `hsm21.csv` | HSM21 | 4.83 | crouches, needs build 7 |
+| `hsm22.csv` | HSM22 | 5.69 | crouches, needs build 7 |
+| `hsm23.csv` | HSM23 | 13.06 | |
+| `hsm24.csv` | HSM24 | 14.57 | |
 | `hyp01.csv` | HYP01 | 0:32.37 | |
 | `hyp03.csv` | HYP03 | 28.37 | |
 | `hyp04.csv` | HYP04 | 17.11 | smooth camera; the run-up happens before the timer starts |
@@ -40,5 +64,8 @@ best runs found, not proven minimums, and most of them were not tried on a publi
 | `ncjsec.csv` | NCJSEC | 8.25 | |
 | `rjm01.csv` | RJM01 | 4:02.91 | solo |
 | `spd31.csv` | SPD31 | 1.02 | can show 1.00 or 1.05 with connection timing |
+
+The HSM runs are for `hsm_mappack_v1.02.pk3`. Use client build 7 for them. Their times come from a local server with the
+Linux client; they were not tried with the Windows client or on a public server.
 
 The maps themselves are not included.
